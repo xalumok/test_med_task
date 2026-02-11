@@ -1,11 +1,31 @@
 [project]
 name = "calc-script"
 version = "0.1.0"
-description = "Add your description here"
+description = "GPU-accelerated LAA-PA distance calculation for medical imaging"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "nibabel>=5.3.3",
-    "numpy>=2.4.2",
-    "torch>=2.10.0",
+    "numpy>=2.3.5",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }
+torchaudio = { index = "pytorch-cu121" }
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
 ]
